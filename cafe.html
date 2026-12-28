@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -20,7 +19,7 @@ html {
 body {
     background: #111;
     color: #f5f1e8;
-    font-family: Arial, sans-serif;
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', Arial, sans-serif;
 }
 
 a {
@@ -36,10 +35,14 @@ header {
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    background: rgba(17, 17, 17, 0.95);
+    z-index: 100;
 }
 
 .logo {
-    font-size: 25px;
+    font-size: 24px;
     font-weight: bold;
     letter-spacing: 3px;
 }
@@ -53,13 +56,52 @@ nav {
 
 nav a:hover {
     color: #c69c6d;
+    transition: 0.2s;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.lang-btn {
+    background: transparent;
+    border: 1px solid #555;
+    color: #ccc;
+    padding: 8px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.lang-btn:hover {
+    border-color: #c69c6d;
+    color: #c69c6d;
 }
 
 .reserve {
     border: 1px solid #c69c6d;
-    padding: 12px 22px;
+    padding: 10px 20px;
     color: #c69c6d;
     font-size: 13px;
+    transition: 0.2s;
+}
+
+.reserve:hover {
+    background: #c69c6d;
+    color: #111;
+}
+
+/* MOBILE MENU BUTTON */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #f5f1e8;
+    font-size: 24px;
+    cursor: pointer;
 }
 
 /* HERO */
@@ -84,7 +126,7 @@ nav a:hover {
 }
 
 h1 {
-    font-size: clamp(45px, 7vw, 85px);
+    font-size: clamp(42px, 7vw, 82px);
     line-height: 1.15;
     margin-bottom: 25px;
 }
@@ -94,6 +136,7 @@ h1 {
     line-height: 1.9;
     font-size: 16px;
     margin-bottom: 35px;
+    word-break: keep-all;
 }
 
 .main-button {
@@ -112,7 +155,6 @@ h1 {
 .hero-image {
     width: 42%;
     height: 380px;
-    min-height: 0;
     overflow: hidden;
     border: 1px solid #39312a;
 }
@@ -163,7 +205,6 @@ h1 {
     border-color: #c69c6d;
 }
 
-
 .menu-image {
     height: 230px;
     overflow: hidden;
@@ -182,23 +223,6 @@ h1 {
     transform: scale(1.06);
 }
 
-   .menu-image {
-    height: 230px;
-    overflow: hidden;
-    margin-bottom: 25px;
-}
-.espresso {
-    background: linear-gradient(135deg, #302018, #805335);
-}
-
-.americano {
-    background: linear-gradient(135deg, #171717, #60412b);
-}
-
-.latte {
-    background: linear-gradient(135deg, #49372b, #b28b66);
-}
-
 .menu-card h3 {
     font-size: 19px;
     margin-bottom: 12px;
@@ -208,6 +232,7 @@ h1 {
     color: #999;
     font-size: 14px;
     margin-bottom: 20px;
+    word-break: keep-all;
 }
 
 .menu-card span {
@@ -215,49 +240,7 @@ h1 {
     font-size: 14px;
 }
 
-/* FOOTER */
-footer {
-    padding: 25px 8%;
-    border-top: 1px solid #333;
-    color: #888;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-
-/* MOBILE */
-@media (max-width: 600px) {
-    header {
-        padding: 0 5%;
-    }
-
-    nav {
-        display: none;
-    }
-
-    .hero {
-        padding: 80px 6%;
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .hero-image {
-        width: 100%;
-        height: 260px;
-        min-height: 0;
-    }
-
-    .menu-container {
-        grid-template-columns: 1fr;
-    }
-
-    .menu-section {
-        padding: 70px 6%;
-    }
-}
-
-
-
+/* ABOUT */
 .about-section {
     padding: 120px 10%;
     background: #191613;
@@ -286,7 +269,10 @@ footer {
     color: #aaa;
     line-height: 2;
     font-size: 15px;
+    word-break: keep-all;
 }
+
+/* CONTACT */
 .contact-section {
     padding: 110px 10%;
     background: #111;
@@ -325,31 +311,83 @@ footer {
     line-height: 1.8;
     font-size: 14px;
 }
-/* ABOUT MOBILE FIX */
-@media (max-width: 700px) {
-    .about-section {
-        padding: 80px 7%;
-        text-align: center;
+
+/* FOOTER */
+footer {
+    padding: 25px 8%;
+    border-top: 1px solid #333;
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* MOBILE & TABLET */
+@media (max-width: 768px) {
+    header {
+        padding: 0 5%;
     }
 
-    .about-content {
+    nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 85px;
+        left: 0;
         width: 100%;
-        max-width: 100%;
-        margin: 0 auto;
+        background: #161616;
+        border-bottom: 1px solid #333;
+        padding: 25px 5%;
+        gap: 20px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .reserve {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero {
+        padding: 70px 6%;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: auto;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 260px;
+    }
+
+    .menu-section {
+        padding: 70px 6%;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section {
+        padding: 80px 7%;
     }
 
     .about-content h2 {
         font-size: 32px;
-        line-height: 1.4;
-        margin-bottom: 25px;
-        text-align: center;
     }
 
-    .about-content p:last-child {
-        font-size: 14px;
-        line-height: 1.9;
-        text-align: center;
-        word-break: keep-all;
+    .contact-section {
+        padding: 80px 7%;
+    }
+
+    .contact-info {
+        gap: 40px;
+        flex-direction: column;
     }
 }
 </style>
@@ -360,20 +398,23 @@ footer {
 <header>
     <div class="logo">CAFE MELLOW.</div>
 
-    <nav>
+    <nav id="nav-menu">
         <a href="#home">HOME</a>
         <a href="#menu">MENU</a>
         <a href="#about">ABOUT</a>
         <a href="#contact">CONTACT</a>
     </nav>
 
-    <a href="#contact" class="reserve">VISIT US</a>
+    <div class="header-actions">
+        <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">EN</button>
+        <a href="#contact" class="reserve" data-i18n="visit">VISIT US</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">☰</button>
+    </div>
 </header>
 
 <main>
 
 <section class="hero" id="home">
-
     <div class="hero-text">
         <p class="subtitle">A MOMENT OF RELAXATION</p>
 
@@ -382,69 +423,63 @@ footer {
             Enjoy Coffee.
         </h1>
 
-        <p class="description">
+        <p class="description" data-i18n="hero_desc">
             바쁜 일상 속 잠깐의 여유.<br>
             CAFE MELLOW에서 특별한 커피 한 잔을 경험하세요.
         </p>
 
-        <a href="#menu" class="main-button">
+        <a href="#menu" class="main-button" data-i18n="explore_btn">
             EXPLORE MENU →
         </a>
     </div>
 
     <div class="hero-image">
-    <img src="images/latte.jpg.jpg" alt="Cafe Mellow Coffee">
-</div>
-
+        <img src="images/latte.jpg.jpg" alt="Cafe Mellow Coffee">
+    </div>
 </section>
 
 <section id="menu" class="menu-section">
-
     <div class="section-heading">
         <p class="subtitle">OUR SIGNATURE</p>
         <h2>Our Menu</h2>
-        <p>CAFE MELLOW만의 특별한 커피를 만나보세요.</p>
+        <p data-i18n="menu_sub">CAFE MELLOW만의 특별한 커피를 만나보세요.</p>
     </div>
 
     <div class="menu-container">
-
         <div class="menu-card">
-           <div class="menu-image">
-    <img src="images/espresso.jpg.jpg" alt="Espresso">
-</div>
+            <div class="menu-image">
+                <img src="images/espresso.jpg.jpg" alt="Espresso">
+            </div>
             <h3>ESPRESSO</h3>
-            <p>깊고 진한 풍미의 에스프레소</p>
+            <p data-i18n="espresso_desc">깊고 진한 풍미의 에스프레소</p>
             <span>4,000 KRW</span>
         </div>
 
         <div class="menu-card">
             <div class="menu-image">
-    <img src="images/americano.jpg.jpg" alt="Americano">
-</div>
+                <img src="images/americano.jpg.jpg" alt="Americano">
+            </div>
             <h3>AMERICANO</h3>
-            <p>깔끔하고 부드러운 아메리카노</p>
+            <p data-i18n="americano_desc">깔끔하고 부드러운 아메리카노</p>
             <span>4,500 KRW</span>
         </div>
 
         <div class="menu-card">
             <div class="menu-image">
-    <img src="images/latte.jpg.jpg" alt="Cafe Latte">
-</div>
+                <img src="images/latte.jpg.jpg" alt="Cafe Latte">
+            </div>
             <h3>CAFE LATTE</h3>
-            <p>고소한 우유와 깊은 커피의 조화</p>
+            <p data-i18n="latte_desc">고소한 우유와 깊은 커피의 조화</p>
             <span>5,000 KRW</span>
         </div>
-
     </div>
-
-
 </section>
 
 <section class="about-section" id="about">
     <div class="about-content">
         <p class="about-label">OUR STORY</p>
         <h2>MORE THAN<br>JUST COFFEE.</h2>
-        <p>
+        <p data-i18n="about_desc">
             CAFE MELLOW는 바쁜 일상 속에서
             잠시 쉬어갈 수 있는 공간을 만듭니다.
             좋은 커피와 따뜻한 분위기로
@@ -452,15 +487,15 @@ footer {
         </p>
     </div>
 </section>
+
 <section class="contact-section" id="contact">
     <p class="contact-label">COME VISIT US</p>
-
     <h2>YOUR NEXT<br>COFFEE MOMENT.</h2>
 
     <div class="contact-info">
         <div>
             <h3>LOCATION</h3>
-            <p>서울 ○○구 ○○로 123</p>
+            <p data-i18n="location_addr">서울 ○○구 ○○로 123</p>
         </div>
 
         <div>
@@ -469,99 +504,81 @@ footer {
         </div>
     </div>
 </section>
+
 </main>
 
 <footer>
-
     CAFE MELLOW. &nbsp; GOOD COFFEE, SLOW MOMENTS.
 </footer>
 
-</body>
-</html>
-
 <script>
-const lang = new URLSearchParams(location.search).get("lang") || "ko";
-
 const translations = {
-  ko: {
-    nav: ["홈", "메뉴", "소개", "오시는 길"],
-    visit: "방문 안내",
-    subtitle: "잠시 쉬어가는 순간",
-    hero: "바쁜 일상 속 잠깐의 여유.<br>CAFE MELLOW에서 특별한 커피 한 잔을 경험하세요.",
-    explore: "메뉴 둘러보기 →",
-    menuTitle: "우리의 메뉴",
-    menuDesc: "CAFE MELLOW만의 특별한 커피를 만나보세요.",
-    drinks: [
-      "깊고 진한 풍미의 에스프레소",
-      "깔끔하고 부드러운 아메리카노",
-      "고소한 우유와 깊은 커피의 조화"
-    ],
-    story: "CAFE MELLOW는 바쁜 일상 속에서 잠시 쉬어갈 수 있는 공간을 만듭니다. 좋은 커피와 따뜻한 분위기로 여러분의 하루에 여유를 더합니다.",
-    location: "위치",
-    hours: "영업시간",
-    footer: "좋은 커피, 느긋한 순간."
-  },
-  en: {
-    nav: ["HOME", "MENU", "ABOUT", "CONTACT"],
-    visit: "VISIT US",
-    subtitle: "A MOMENT OF RELAXATION",
-    hero: "Take a break from your busy day.<br>Enjoy a special cup of coffee at CAFE MELLOW.",
-    explore: "EXPLORE MENU →",
-    menuTitle: "Our Menu",
-    menuDesc: "Discover the signature coffee of CAFE MELLOW.",
-    drinks: [
-      "Rich and bold espresso",
-      "Smooth and refreshing americano",
-      "A perfect blend of milk and coffee"
-    ],
-    story: "CAFE MELLOW creates a place where you can pause and relax. Enjoy good coffee and a warm atmosphere that brings a little calm to your day.",
-    location: "LOCATION",
-    hours: "OPENING HOURS",
-    footer: "GOOD COFFEE, SLOW MOMENTS."
-  },
-  ja: {
-    nav: ["ホーム", "メニュー", "紹介", "アクセス"],
-    visit: "ご来店案内",
-    subtitle: "くつろぎのひととき",
-    hero: "忙しい日常に、少しのゆとりを。<br>CAFE MELLOWで特別な一杯をお楽しみください。",
-    explore: "メニューを見る →",
-    menuTitle: "メニュー",
-    menuDesc: "CAFE MELLOWならではのコーヒーをお楽しみください。",
-    drinks: [
-      "深く豊かな味わいのエスプレッソ",
-      "すっきりとなめらかなアメリカーノ",
-      "ミルクとコーヒーの絶妙な調和"
-    ],
-    story: "CAFE MELLOWは、忙しい日常の中でほっと一息つける空間をつくります。おいしいコーヒーと温かな雰囲気で、あなたの一日にゆとりをお届けします。",
-    location: "所在地",
-    hours: "営業時間",
-    footer: "おいしいコーヒー、ゆったりとした時間。"
-  }
+    ko: {
+        visit: "VISIT US",
+        hero_desc: "바쁜 일상 속 잠깐의 여유.<br>CAFE MELLOW에서 특별한 커피 한 잔을 경험하세요.",
+        explore_btn: "EXPLORE MENU →",
+        menu_sub: "CAFE MELLOW만의 특별한 커피를 만나보세요.",
+        espresso_desc: "깊고 진한 풍미의 에스프레소",
+        americano_desc: "깔끔하고 부드러운 아메리카노",
+        latte_desc: "고소한 우유와 깊은 커피의 조화",
+        about_desc: "CAFE MELLOW는 바쁜 일상 속에서 잠시 쉬어갈 수 있는 공간을 만듭니다. 좋은 커피와 따뜻한 분위기로 여러분의 하루에 여유를 더합니다.",
+        location_addr: "서울 ○○구 ○○로 123"
+    },
+    en: {
+        visit: "VISIT US",
+        hero_desc: "A quiet pause in your busy day.<br>Experience a special cup of coffee at CAFE MELLOW.",
+        explore_btn: "EXPLORE MENU →",
+        menu_sub: "Discover the signature coffees of CAFE MELLOW.",
+        espresso_desc: "Rich and bold signature espresso",
+        americano_desc: "Clean, smooth, and balanced americano",
+        latte_desc: "Velvety steamed milk blended with deep espresso",
+        about_desc: "CAFE MELLOW creates a calm space to unwind from your busy routine. With quality coffee and a warm atmosphere, we add ease to your day.",
+        location_addr: "123 ○○-ro, ○○-gu, Seoul"
+    }
 };
 
-const t = translations[lang] || translations.ko;
-document.documentElement.lang = ["ko", "en", "ja"].includes(lang) ? lang : "ko";
+// URL 파라미터(?lang=en) 확인
+const urlParams = new URLSearchParams(window.location.search);
+let currentLang = urlParams.get('lang') === 'en' ? 'en' : 'ko';
 
-const nav = document.querySelectorAll("header nav a");
-nav.forEach((a, i) => a.textContent = t.nav[i]);
+function applyLanguage(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+            el.innerHTML = translations[lang][key];
+        }
+    });
+    document.documentElement.lang = lang;
+    document.getElementById('lang-toggle').textContent = lang === 'ko' ? 'EN' : 'KO';
+}
 
-document.querySelector(".reserve").textContent = t.visit;
-document.querySelector(".hero .subtitle").textContent = t.subtitle;
-document.querySelector(".description").innerHTML = t.hero;
-document.querySelector(".main-button").textContent = t.explore;
-document.querySelector(".section-heading h2").textContent = t.menuTitle;
-document.querySelector(".section-heading > p:last-child").textContent = t.menuDesc;
+function toggleLanguage() {
+    currentLang = currentLang === 'ko' ? 'en' : 'ko';
+    applyLanguage(currentLang);
+    // URL 쿼리도 같이 업데이트 (새로고침해도 유지되도록)
+    const newUrl = new URL(window.location);
+    newUrl.searchParams.set('lang', currentLang);
+    window.history.replaceState({}, '', newUrl);
+}
 
-document.querySelectorAll(".menu-card > p").forEach((p, i) => {
-  p.textContent = t.drinks[i];
+// 초기 언어 적용
+applyLanguage(currentLang);
+
+// 모바일 햄버거 메뉴 토글
+const menuToggle = document.getElementById('menu-toggle');
+const navMenu = document.getElementById('nav-menu');
+
+menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
 });
 
-document.querySelector(".about-content p:last-child").textContent = t.story;
-document.querySelector(".contact-info div:first-child h3").textContent = t.location;
-document.querySelector(".contact-info div:last-child h3").textContent = t.hours;
-
-document.querySelector("footer").textContent =
-  "CAFE MELLOW.  " + t.footer;
+// 모바일에서 메뉴 링크 클릭 시 자동 닫힘
+navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+    });
+});
 </script>
+
 </body>
 </html>
