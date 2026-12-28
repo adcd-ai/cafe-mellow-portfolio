@@ -222,4 +222,647 @@ h1 {
     margin-bottom: 25px;
 }
 
-.menu-image img
+.menu-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+}
+
+.menu-card:hover .menu-image img {
+    transform: scale(1.06);
+}
+
+.menu-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.menu-card p {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 20px;
+    word-break: keep-all;
+}
+
+.menu-card span {
+    color: #c69c6d;
+    font-size: 14px;
+}
+
+/* ABOUT */
+.about-section {
+    padding: 120px 10%;
+    background: #191613;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.about-label {
+    color: #c69c6d;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.about-content h2 {
+    font-size: 42px;
+    line-height: 1.3;
+    margin-bottom: 30px;
+}
+
+.about-content p:last-child {
+    color: #aaa;
+    line-height: 2;
+    font-size: 15px;
+    word-break: keep-all;
+}
+
+/* CONTACT */
+.contact-section {
+    padding: 110px 10%;
+    background: #111;
+    text-align: center;
+}
+
+.contact-label {
+    color: #c69c6d;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.contact-section h2 {
+    font-size: 40px;
+    line-height: 1.4;
+    margin-bottom: 55px;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    flex-wrap: wrap;
+}
+
+.contact-info h3 {
+    color: #c69c6d;
+    font-size: 14px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.contact-info p {
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px 8%;
+    border-top: 1px solid #333;
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* RESERVATION MODAL */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.78);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    background: #1b1b1b;
+    border: 1px solid #3a322a;
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 30px;
+    position: relative;
+    animation: modalFadeIn 0.25s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #999;
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #c69c6d;
+}
+
+.modal-label {
+    color: #c69c6d;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.modal-box h3 {
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    color: #bbb;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    background: #111;
+    border: 1px solid #333;
+    color: #f5f1e8;
+    padding: 11px 12px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #c69c6d;
+}
+
+.modal-submit {
+    width: 100%;
+    background: #c69c6d;
+    color: #111;
+    border: none;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.modal-submit:hover {
+    background: #e0bd95;
+}
+
+.modal-success {
+    display: none;
+    text-align: center;
+    padding: 15px 0;
+}
+
+.modal-success .check-icon {
+    color: #c69c6d;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.modal-success p {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+    word-break: keep-all;
+}
+
+/* MOBILE & TABLET */
+@media (max-width: 768px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: #161616;
+        border-bottom: 1px solid #333;
+        padding: 25px 5%;
+        gap: 20px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .header-actions .reserve {
+        display: none;
+    }
+
+    .mobile-reserve {
+        display: inline-block;
+        color: #c69c6d;
+        font-weight: bold;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero {
+        padding: 70px 6%;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: auto;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 260px;
+    }
+
+    .menu-section {
+        padding: 70px 6%;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section {
+        padding: 80px 7%;
+    }
+
+    .about-content h2 {
+        font-size: 32px;
+    }
+
+    .contact-section {
+        padding: 80px 7%;
+    }
+
+    .contact-info {
+        gap: 40px;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CAFE MELLOW.</div>
+
+    <nav id="nav-menu">
+        <a href="#home">HOME</a>
+        <a href="#menu">MENU</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+        <a href="javascript:void(0)" class="mobile-reserve" onclick="openModal()" data-i18n="visit">VISIT US</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">EN</button>
+        <button class="reserve" onclick="openModal()" data-i18n="visit">VISIT US</button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">☰</button>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <p class="subtitle">A MOMENT OF RELAXATION</p>
+
+        <h1>
+            Slow Down.<br>
+            Enjoy Coffee.
+        </h1>
+
+        <p class="description" data-i18n="hero_desc">
+            바쁜 일상 속 잠깐의 여유.<br>
+            CAFE MELLOW에서 특별한 커피 한 잔을 경험하세요.
+        </p>
+
+        <a href="#menu" class="main-button" data-i18n="explore_btn">
+            EXPLORE MENU →
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img src="images/latte.jpg" alt="Cafe Mellow Coffee">
+    </div>
+</section>
+
+<section id="menu" class="menu-section">
+    <div class="section-heading">
+        <p class="subtitle">OUR SIGNATURE</p>
+        <h2>Our Menu</h2>
+        <p data-i18n="menu_sub">CAFE MELLOW만의 특별한 커피를 만나보세요.</p>
+    </div>
+
+    <div class="menu-container">
+        <div class="menu-card">
+            <div class="menu-image">
+                <img src="images/espresso.jpg" alt="Espresso">
+            </div>
+            <h3>ESPRESSO</h3>
+            <p data-i18n="espresso_desc">깊고 진한 풍미의 에스프레소</p>
+            <span>4,000 KRW</span>
+        </div>
+
+        <div class="menu-card">
+            <div class="menu-image">
+                <img src="images/americano.jpg" alt="Americano">
+            </div>
+            <h3>AMERICANO</h3>
+            <p data-i18n="americano_desc">깔끔하고 부드러운 아메리카노</p>
+            <span>4,500 KRW</span>
+        </div>
+
+        <div class="menu-card">
+            <div class="menu-image">
+                <img src="images/latte.jpg" alt="Cafe Latte">
+            </div>
+            <h3>CAFE LATTE</h3>
+            <p data-i18n="latte_desc">고소한 우유와 깊은 커피의 조화</p>
+            <span>5,000 KRW</span>
+        </div>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <div class="about-content">
+        <p class="about-label">OUR STORY</p>
+        <h2>MORE THAN<br>JUST COFFEE.</h2>
+        <p data-i18n="about_desc">
+            CAFE MELLOW는 바쁜 일상 속에서
+            잠시 쉬어갈 수 있는 공간을 만듭니다.
+            좋은 커피와 따뜻한 분위기로
+            여러분의 하루에 여유를 더합니다.
+        </p>
+    </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <p class="contact-label">COME VISIT US</p>
+    <h2>YOUR NEXT<br>COFFEE MOMENT.</h2>
+
+    <div class="contact-info">
+        <div>
+            <h3>LOCATION</h3>
+            <p data-i18n="location_addr">서울 ○○구 ○○로 123</p>
+        </div>
+
+        <div>
+            <h3>OPENING HOURS</h3>
+            <p>EVERYDAY<br>10:00 AM - 9:00 PM</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    CAFE MELLOW. &nbsp; GOOD COFFEE, SLOW MOMENTS.
+</footer>
+
+<!-- 예약하기 팝업(모달) -->
+<div class="modal-overlay" id="reserveModal" onclick="handleOverlayClick(event)">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+
+        <div id="reserveFormView">
+            <p class="modal-label">RESERVATION</p>
+            <h3 data-i18n="modal_title">방문 예약하기</h3>
+
+            <form id="reserveForm" onsubmit="submitReservation(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resDate" data-i18n="label_date">날짜</label>
+                        <input type="date" id="resDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resTime" data-i18n="label_time">시간</label>
+                        <select id="resTime" required>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:30">11:30 AM</option>
+                            <option value="13:00">01:00 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="17:00">05:00 PM</option>
+                            <option value="19:00">07:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="resGuests" data-i18n="label_guests">인원</label>
+                    <select id="resGuests" required>
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5+">5+</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="resName" data-i18n="label_name">예약자 이름</label>
+                    <input type="text" id="resName" required placeholder="홍길동">
+                </div>
+
+                <div class="form-group">
+                    <label for="resPhone" data-i18n="label_phone">연락처</label>
+                    <input type="tel" id="resPhone" required placeholder="010-1234-5678">
+                </div>
+
+                <button type="submit" class="modal-submit" data-i18n="btn_submit">예약 완료하기</button>
+            </form>
+        </div>
+
+        <div class="modal-success" id="reserveSuccessView">
+            <div class="check-icon">✓</div>
+            <h3 data-i18n="success_title">예약이 접수되었습니다</h3>
+            <p id="successSummary"></p>
+            <button class="modal-submit" onclick="closeModal()" data-i18n="btn_close">확인</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const translations = {
+    ko: {
+        visit: "VISIT US",
+        hero_desc: "바쁜 일상 속 잠깐의 여유.<br>CAFE MELLOW에서 특별한 커피 한 잔을 경험하세요.",
+        explore_btn: "EXPLORE MENU →",
+        menu_sub: "CAFE MELLOW만의 특별한 커피를 만나보세요.",
+        espresso_desc: "깊고 진한 풍미의 에스프레소",
+        americano_desc: "깔끔하고 부드러운 아메리카노",
+        latte_desc: "고소한 우유와 깊은 커피의 조화",
+        about_desc: "CAFE MELLOW는 바쁜 일상 속에서 잠시 쉬어갈 수 있는 공간을 만듭니다. 좋은 커피와 따뜻한 분위기로 여러분의 하루에 여유를 더합니다.",
+        location_addr: "서울 ○○구 ○○로 123",
+        modal_title: "방문 예약하기",
+        label_date: "날짜",
+        label_time: "시간",
+        label_guests: "인원",
+        label_name: "예약자 이름",
+        label_phone: "연락처",
+        btn_submit: "예약 완료하기",
+        success_title: "예약이 접수되었습니다",
+        btn_close: "확인",
+        name_placeholder: "홍길동"
+    },
+    en: {
+        visit: "VISIT US",
+        hero_desc: "A quiet pause in your busy day.<br>Experience a special cup of coffee at CAFE MELLOW.",
+        explore_btn: "EXPLORE MENU →",
+        menu_sub: "Discover the signature coffees of CAFE MELLOW.",
+        espresso_desc: "Rich and bold signature espresso",
+        americano_desc: "Clean, smooth, and balanced americano",
+        latte_desc: "Velvety steamed milk blended with deep espresso",
+        about_desc: "CAFE MELLOW creates a calm space to unwind from your busy routine. With quality coffee and a warm atmosphere, we add ease to your day.",
+        location_addr: "123 ○○-ro, ○○-gu, Seoul",
+        modal_title: "Reserve a Table",
+        label_date: "Date",
+        label_time: "Time",
+        label_guests: "Guests",
+        label_name: "Name",
+        label_phone: "Phone",
+        btn_submit: "Confirm Reservation",
+        success_title: "Reservation Confirmed",
+        btn_close: "Done",
+        name_placeholder: "Alex Kim"
+    }
+};
+
+const urlParams = new URLSearchParams(window.location.search);
+let currentLang = urlParams.get('lang') === 'en' ? 'en' : 'ko';
+
+function applyLanguage(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+            el.innerHTML = translations[lang][key];
+        }
+    });
+    document.getElementById('resName').placeholder = translations[lang].name_placeholder;
+    document.documentElement.lang = lang;
+    document.getElementById('lang-toggle').textContent = lang === 'ko' ? 'EN' : 'KO';
+}
+
+function toggleLanguage() {
+    currentLang = currentLang === 'ko' ? 'en' : 'ko';
+    applyLanguage(currentLang);
+    const newUrl = new URL(window.location);
+    newUrl.searchParams.set('lang', currentLang);
+    window.history.replaceState({}, '', newUrl);
+}
+
+applyLanguage(currentLang);
+
+// 모바일 햄버거 메뉴 토글
+const menuToggle = document.getElementById('menu-toggle');
+const navMenu = document.getElementById('nav-menu');
+
+menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+});
+
+navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+    });
+});
+
+// 예약 모달 열기/닫기
+const modal = document.getElementById('reserveModal');
+const formView = document.getElementById('reserveFormView');
+const successView = document.getElementById('reserveSuccessView');
+const dateInput = document.getElementById('resDate');
+
+// 오늘 날짜를 기본값 및 최소 날짜로 설정
+const today = new Date().toISOString().split('T')[0];
+dateInput.value = today;
+dateInput.min = today;
+
+function openModal() {
+    formView.style.display = 'block';
+    successView.style.display = 'none';
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+    if (e.target === modal) {
+        closeModal();
+    }
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+});
+
+function submitReservation(e) {
+    e.preventDefault();
+    const name = document.getElementById('resName').value;
+    const date = document.getElementById('resDate').value;
+    const time = document.getElementById('resTime').value;
+    const guests = document.getElementById('resGuests').value;
+
+    const summaryEl = document.getElementById('successSummary');
+    if (currentLang === 'ko') {
+        summaryEl.innerHTML = `<strong>${name}</strong>님, 아래 일정으로 예약이 완료되었습니다.<br>${date} / ${time} / ${guests}명`;
+    } else {
+        summaryEl.innerHTML = `Thank you, <strong>${name}</strong>!<br>Your table is reserved for ${guests} guest(s) on ${date} at ${time}.`;
+    }
+
+    formView.style.display = 'none';
+    successView.style.display = 'block';
+    document.getElementById('reserveForm').reset();
+    dateInput.value = today;
+}
+</script>
+
+</body>
+</html>
