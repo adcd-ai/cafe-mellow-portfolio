@@ -27,6 +27,11 @@ a {
     text-decoration: none;
 }
 
+/* 헤더 높이만큼 스크롤 여백 추가 (제목 가림 방지) */
+section {
+    scroll-margin-top: 85px;
+}
+
 /* HEADER */
 header {
     height: 85px;
@@ -434,7 +439,7 @@ footer {
     </div>
 
     <div class="hero-image">
-        <img src="images/latte.jpg.jpg" alt="Cafe Mellow Coffee">
+        <img src="images/latte.jpg" alt="Cafe Mellow Coffee">
     </div>
 </section>
 
@@ -448,7 +453,7 @@ footer {
     <div class="menu-container">
         <div class="menu-card">
             <div class="menu-image">
-                <img src="images/espresso.jpg.jpg" alt="Espresso">
+                <img src="images/espresso.jpg" alt="Espresso">
             </div>
             <h3>ESPRESSO</h3>
             <p data-i18n="espresso_desc">깊고 진한 풍미의 에스프레소</p>
@@ -457,7 +462,7 @@ footer {
 
         <div class="menu-card">
             <div class="menu-image">
-                <img src="images/americano.jpg.jpg" alt="Americano">
+                <img src="images/americano.jpg" alt="Americano">
             </div>
             <h3>AMERICANO</h3>
             <p data-i18n="americano_desc">깔끔하고 부드러운 아메리카노</p>
@@ -466,7 +471,7 @@ footer {
 
         <div class="menu-card">
             <div class="menu-image">
-                <img src="images/latte.jpg.jpg" alt="Cafe Latte">
+                <img src="images/latte.jpg" alt="Cafe Latte">
             </div>
             <h3>CAFE LATTE</h3>
             <p data-i18n="latte_desc">고소한 우유와 깊은 커피의 조화</p>
@@ -555,13 +560,11 @@ function applyLanguage(lang) {
 function toggleLanguage() {
     currentLang = currentLang === 'ko' ? 'en' : 'ko';
     applyLanguage(currentLang);
-    // URL 쿼리도 같이 업데이트 (새로고침해도 유지되도록)
     const newUrl = new URL(window.location);
     newUrl.searchParams.set('lang', currentLang);
     window.history.replaceState({}, '', newUrl);
 }
 
-// 초기 언어 적용
 applyLanguage(currentLang);
 
 // 모바일 햄버거 메뉴 토글
@@ -572,7 +575,6 @@ menuToggle.addEventListener('click', () => {
     navMenu.classList.toggle('active');
 });
 
-// 모바일에서 메뉴 링크 클릭 시 자동 닫힘
 navMenu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
         navMenu.classList.remove('active');
