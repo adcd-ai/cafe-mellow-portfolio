@@ -1,1 +1,226 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAFE MELLOW — An Unordinary Experience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #e9e5dc;
+    color: #26251f;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    position: relative;
+    padding: 35px 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.edition {
+    color: #777267;
+}
+
+.main {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 65vh;
+}
+
+.circle {
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    background: #c47c54;
+    right: 12%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.9;
+}
+
+.circle::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid #e9e5dc;
+    border-radius: 50%;
+    top: 55px;
+    left: 55px;
+}
+
+.title {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(65px, 12vw, 155px);
+    line-height: 0.85;
+    letter-spacing: -9px;
+    font-weight: 500;
+}
+
+.title span {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+    margin-left: 12vw;
+}
+
+.side-text {
+    position: absolute;
+    right: 0;
+    bottom: 12%;
+    writing-mode: vertical-rl;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #777267;
+}
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    border-top: 1px solid #bcb7aa;
+    padding-top: 20px;
+}
+
+.description {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #777267;
+}
+
+.enter {
+    text-decoration: none;
+    color: #e9e5dc;
+    background: #26251f;
+    padding: 17px 30px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    transition: 0.3s;
+}
+
+.enter:hover {
+    background: #c47c54;
+    transform: translateY(-4px);
+}
+
+.notice {
+    position: absolute;
+    bottom: 8px;
+    left: 6%;
+    font-size: 9px;
+    color: #999387;
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 25px 6%;
+    }
+
+    .circle {
+        width: 220px;
+        height: 220px;
+        right: 0;
+    }
+
+    .circle::before {
+        width: 150px;
+        height: 150px;
+        top: 35px;
+        left: 35px;
+    }
+
+    .title {
+        font-size: 18vw;
+        letter-spacing: -5px;
+    }
+
+    .title span {
+        margin-left: 10vw;
+    }
+
+    .side-text {
+        right: -5px;
+    }
+
+    .description {
+        font-size: 10px;
+    }
+
+    .enter {
+        padding: 14px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+    <header class="top">
+        <div class="logo">CM. / 001</div>
+        <div class="edition">SEOUL · COFFEE CULTURE</div>
+    </header>
+
+    <main class="main">
+        <div class="circle"></div>
+
+        <h1 class="title">
+            CAFE
+            <span>Mellow.</span>
+        </h1>
+
+        <div class="side-text">
+            AN UNORDINARY COFFEE EXPERIENCE
+        </div>
+    </main>
+
+    <footer class="bottom">
+        <p class="description">
+            A DIFFERENT KIND OF COFFEE.<br>
+            A DIFFERENT KIND OF MOMENT.
+        </p>
+
+        <a href="language.html" class="enter">
+            ENTER ↗
+        </a>
+    </footer>
+
+    <p class="notice">
+        FICTIONAL BRAND · CREATED FOR A WEB DESIGN PORTFOLIO
+    </p>
+
+</div>
+</body>
+</html>
