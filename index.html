@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAFE MELLOW | Modern Coffee</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #111;
+    color: #f5f1e8;
+    font-family: Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+header {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+nav a:hover {
+    color: #c69c6d;
+}
+
+.reserve {
+    border: 1px solid #c69c6d;
+    padding: 12px 22px;
+    color: #c69c6d;
+    font-size: 13px;
+}
+
+/* HERO */
+.hero {
+    min-height: 650px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.subtitle {
+    color: #c69c6d;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.description {
+    color: #aaa;
+    line-height: 1.9;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+.main-button {
+    display: inline-block;
+    background: #c69c6d;
+    color: #111;
+    padding: 16px 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: #e0bd95;
+}
+
+.hero-image {
+    width: 42%;
+    height: 380px;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #39312a;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* MENU */
+.menu-section {
+    padding: 100px 8%;
+    background: #191919;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: 45px;
+    margin: 15px 0;
+}
+
+.section-heading > p:last-child {
+    color: #999;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.menu-card {
+    background: #222;
+    padding: 15px;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    border-color: #c69c6d;
+}
+
+
+.menu-image {
+    height: 230px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.menu-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+}
+
+.menu-card:hover .menu-image img {
+    transform: scale(1.06);
+}
+
+   .menu-image {
+    height: 230px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+.espresso {
+    background: linear-gradient(135deg, #302018, #805335);
+}
+
+.americano {
+    background: linear-gradient(135deg, #171717, #60412b);
+}
+
+.latte {
+    background: linear-gradient(135deg, #49372b, #b28b66);
+}
+
+.menu-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.menu-card p {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.menu-card span {
+    color: #c69c6d;
+    font-size: 14px;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px 8%;
+    border-top: 1px solid #333;
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* MOBILE */
+@media (max-width: 600px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        padding: 80px 6%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 260px;
+        min-height: 0;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-section {
+        padding: 70px 6%;
+    }
+}
+
+
+
+.about-section {
+    padding: 120px 10%;
+    background: #191613;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.about-label {
+    color: #c69c6d;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.about-content h2 {
+    font-size: 42px;
+    line-height: 1.3;
+    margin-bottom: 30px;
+}
+
+.about-content p:last-child {
+    color: #aaa;
+    line-height: 2;
+    font-size: 15px;
+}
+.contact-section {
+    padding: 110px 10%;
+    background: #111;
+    text-align: center;
+}
+
+.contact-label {
+    color: #c69c6d;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.contact-section h2 {
+    font-size: 40px;
+    line-height: 1.4;
+    margin-bottom: 55px;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    flex-wrap: wrap;
+}
+
+.contact-info h3 {
+    color: #c69c6d;
+    font-size: 14px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.contact-info p {
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 14px;
+}
+/* ABOUT MOBILE FIX */
+@media (max-width: 700px) {
+    .about-section {
+        padding: 80px 7%;
+        text-align: center;
+    }
+
+    .about-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .about-content h2 {
+        font-size: 32px;
+        line-height: 1.4;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .about-content p:last-child {
+        font-size: 14px;
+        line-height: 1.9;
+        text-align: center;
+        word-break: keep-all;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CAFE MELLOW.</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#menu">MENU</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+
+    <a href="#contact" class="reserve">VISIT US</a>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <p class="subtitle">A MOMENT OF RELAXATION</p>
+
+        <h1>
+            Slow Down.<br>
+            Enjoy Coffee.
+        </h1>
+
+        <p class="description">
+            바쁜 일상 속 잠깐의 여유.<br>
+            CAFE MELLOW에서 특별한 커피 한 잔을 경험하세요.
+        </p>
+
+        <a href="#menu" class="main-button">
+            EXPLORE MENU →
+        </a>
+    </div>
+
+    <div class="hero-image">
+    <img src="images/latte.jpg.jpg" alt="Cafe Mellow Coffee">
+</div>
+
+</section>
+
+<section id="menu" class="menu-section">
+
+    <div class="section-heading">
+        <p class="subtitle">OUR SIGNATURE</p>
+        <h2>Our Menu</h2>
+        <p>CAFE MELLOW만의 특별한 커피를 만나보세요.</p>
+    </div>
+
+    <div class="menu-container">
+
+        <div class="menu-card">
+           <div class="menu-image">
+    <img src="images/espresso.jpg.jpg" alt="Espresso">
+</div>
+            <h3>ESPRESSO</h3>
+            <p>깊고 진한 풍미의 에스프레소</p>
+            <span>4,000 KRW</span>
+        </div>
+
+        <div class="menu-card">
+            <div class="menu-image">
+    <img src="images/americano.jpg.jpg" alt="Americano">
+</div>
+            <h3>AMERICANO</h3>
+            <p>깔끔하고 부드러운 아메리카노</p>
+            <span>4,500 KRW</span>
+        </div>
+
+        <div class="menu-card">
+            <div class="menu-image">
+    <img src="images/latte.jpg.jpg" alt="Cafe Latte">
+</div>
+            <h3>CAFE LATTE</h3>
+            <p>고소한 우유와 깊은 커피의 조화</p>
+            <span>5,000 KRW</span>
+        </div>
+
+    </div>
+
+
+</section>
+
+<section class="about-section" id="about">
+    <div class="about-content">
+        <p class="about-label">OUR STORY</p>
+        <h2>MORE THAN<br>JUST COFFEE.</h2>
+        <p>
+            CAFE MELLOW는 바쁜 일상 속에서
+            잠시 쉬어갈 수 있는 공간을 만듭니다.
+            좋은 커피와 따뜻한 분위기로
+            여러분의 하루에 여유를 더합니다.
+        </p>
+    </div>
+</section>
+<section class="contact-section" id="contact">
+    <p class="contact-label">COME VISIT US</p>
+
+    <h2>YOUR NEXT<br>COFFEE MOMENT.</h2>
+
+    <div class="contact-info">
+        <div>
+            <h3>LOCATION</h3>
+            <p>서울 ○○구 ○○로 123</p>
+        </div>
+
+        <div>
+            <h3>OPENING HOURS</h3>
+            <p>EVERYDAY<br>10:00 AM - 9:00 PM</p>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+
+    CAFE MELLOW. &nbsp; GOOD COFFEE, SLOW MOMENTS.
+</footer>
+
+</body>
+</html>
