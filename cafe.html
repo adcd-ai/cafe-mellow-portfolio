@@ -478,3 +478,90 @@ footer {
 
 </body>
 </html>
+
+<script>
+const lang = new URLSearchParams(location.search).get("lang") || "ko";
+
+const translations = {
+  ko: {
+    nav: ["홈", "메뉴", "소개", "오시는 길"],
+    visit: "방문 안내",
+    subtitle: "잠시 쉬어가는 순간",
+    hero: "바쁜 일상 속 잠깐의 여유.<br>CAFE MELLOW에서 특별한 커피 한 잔을 경험하세요.",
+    explore: "메뉴 둘러보기 →",
+    menuTitle: "우리의 메뉴",
+    menuDesc: "CAFE MELLOW만의 특별한 커피를 만나보세요.",
+    drinks: [
+      "깊고 진한 풍미의 에스프레소",
+      "깔끔하고 부드러운 아메리카노",
+      "고소한 우유와 깊은 커피의 조화"
+    ],
+    story: "CAFE MELLOW는 바쁜 일상 속에서 잠시 쉬어갈 수 있는 공간을 만듭니다. 좋은 커피와 따뜻한 분위기로 여러분의 하루에 여유를 더합니다.",
+    location: "위치",
+    hours: "영업시간",
+    footer: "좋은 커피, 느긋한 순간."
+  },
+  en: {
+    nav: ["HOME", "MENU", "ABOUT", "CONTACT"],
+    visit: "VISIT US",
+    subtitle: "A MOMENT OF RELAXATION",
+    hero: "Take a break from your busy day.<br>Enjoy a special cup of coffee at CAFE MELLOW.",
+    explore: "EXPLORE MENU →",
+    menuTitle: "Our Menu",
+    menuDesc: "Discover the signature coffee of CAFE MELLOW.",
+    drinks: [
+      "Rich and bold espresso",
+      "Smooth and refreshing americano",
+      "A perfect blend of milk and coffee"
+    ],
+    story: "CAFE MELLOW creates a place where you can pause and relax. Enjoy good coffee and a warm atmosphere that brings a little calm to your day.",
+    location: "LOCATION",
+    hours: "OPENING HOURS",
+    footer: "GOOD COFFEE, SLOW MOMENTS."
+  },
+  ja: {
+    nav: ["ホーム", "メニュー", "紹介", "アクセス"],
+    visit: "ご来店案内",
+    subtitle: "くつろぎのひととき",
+    hero: "忙しい日常に、少しのゆとりを。<br>CAFE MELLOWで特別な一杯をお楽しみください。",
+    explore: "メニューを見る →",
+    menuTitle: "メニュー",
+    menuDesc: "CAFE MELLOWならではのコーヒーをお楽しみください。",
+    drinks: [
+      "深く豊かな味わいのエスプレッソ",
+      "すっきりとなめらかなアメリカーノ",
+      "ミルクとコーヒーの絶妙な調和"
+    ],
+    story: "CAFE MELLOWは、忙しい日常の中でほっと一息つける空間をつくります。おいしいコーヒーと温かな雰囲気で、あなたの一日にゆとりをお届けします。",
+    location: "所在地",
+    hours: "営業時間",
+    footer: "おいしいコーヒー、ゆったりとした時間。"
+  }
+};
+
+const t = translations[lang] || translations.ko;
+document.documentElement.lang = ["ko", "en", "ja"].includes(lang) ? lang : "ko";
+
+const nav = document.querySelectorAll("header nav a");
+nav.forEach((a, i) => a.textContent = t.nav[i]);
+
+document.querySelector(".reserve").textContent = t.visit;
+document.querySelector(".hero .subtitle").textContent = t.subtitle;
+document.querySelector(".description").innerHTML = t.hero;
+document.querySelector(".main-button").textContent = t.explore;
+document.querySelector(".section-heading h2").textContent = t.menuTitle;
+document.querySelector(".section-heading > p:last-child").textContent = t.menuDesc;
+
+document.querySelectorAll(".menu-card > p").forEach((p, i) => {
+  p.textContent = t.drinks[i];
+});
+
+document.querySelector(".about-content p:last-child").textContent = t.story;
+document.querySelector(".contact-info div:first-child h3").textContent = t.location;
+document.querySelector(".contact-info div:last-child h3").textContent = t.hours;
+
+document.querySelector("footer").textContent =
+  "CAFE MELLOW.  " + t.footer;
+</script>
+</body>
+</html>
