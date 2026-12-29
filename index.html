@@ -309,3 +309,1257 @@ h1 {
 .about-content p:last-child {
     color: #aaa;
     line-height: 2;
+    font-size: 15px;
+    word-break: keep-all;
+}
+
+/* CONTACT */
+.contact-section {
+    padding: 110px 10%;
+    background: #111;
+    text-align: center;
+}
+
+.contact-label {
+    color: #c69c6d;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.contact-section h2 {
+    font-size: 40px;
+    line-height: 1.4;
+    margin-bottom: 55px;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    flex-wrap: wrap;
+}
+
+.contact-info h3 {
+    color: #c69c6d;
+    font-size: 14px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.contact-info p {
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px 8%;
+    border-top: 1px solid #333;
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* FLOATING CART BUTTON */
+.cart-fab {
+    position: fixed;
+    right: 26px;
+    bottom: 26px;
+    background: #c69c6d;
+    color: #111;
+    border: none;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: bold;
+    font-family: inherit;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    z-index: 90;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.cart-fab:hover {
+    background: #e0bd95;
+    transform: translateY(-2px);
+}
+
+.cart-badge {
+    background: #111;
+    color: #f5f1e8;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+}
+
+/* CART DRAWER */
+.cart-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 998;
+}
+
+.cart-overlay.active {
+    display: block;
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    background: #181818;
+    border-left: 1px solid #3a322a;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.28s ease;
+}
+
+.cart-drawer.active {
+    transform: translateX(0);
+}
+
+.cart-header {
+    padding: 24px 24px 18px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-header h3 {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.cart-close {
+    background: transparent;
+    border: none;
+    color: #999;
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.cart-close:hover {
+    color: #c69c6d;
+}
+
+.cart-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+}
+
+.cart-empty {
+    text-align: center;
+    color: #888;
+    padding: 60px 10px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #2c2c2c;
+}
+
+.cart-item-info h4 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.cart-item-info p {
+    font-size: 13px;
+    color: #c69c6d;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    background: #111;
+    border: 1px solid #444;
+    color: #f5f1e8;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.qty-btn:hover {
+    border-color: #c69c6d;
+    color: #c69c6d;
+}
+
+.cart-item-qty {
+    min-width: 22px;
+    text-align: center;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.remove-btn {
+    background: transparent;
+    border: none;
+    color: #777;
+    font-size: 18px;
+    cursor: pointer;
+    margin-left: 4px;
+}
+
+.remove-btn:hover {
+    color: #e06c6c;
+}
+
+.cart-footer {
+    padding: 20px 24px 26px;
+    border-top: 1px solid #333;
+    background: #141414;
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 15px;
+}
+
+.cart-total-price {
+    color: #c69c6d;
+    font-size: 19px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.cart-actions {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 10px;
+}
+
+.cart-clear-btn {
+    background: transparent;
+    border: 1px solid #444;
+    color: #aaa;
+    padding: 13px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cart-clear-btn:hover {
+    border-color: #888;
+    color: #f5f1e8;
+}
+
+.cart-order-btn {
+    background: #c69c6d;
+    border: none;
+    color: #111;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: 0.2s;
+}
+
+.cart-order-btn:hover {
+    background: #e0bd95;
+}
+
+.cart-order-btn:disabled {
+    background: #444;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.cart-order-done {
+    text-align: center;
+    padding: 50px 10px;
+}
+
+.cart-order-done .check-icon {
+    color: #c69c6d;
+    font-size: 40px;
+    margin-bottom: 14px;
+}
+
+.cart-order-done p {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.8;
+    word-break: keep-all;
+}
+
+/* RESERVATION MODAL */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.78);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    background: #1b1b1b;
+    border: 1px solid #3a322a;
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 30px;
+    position: relative;
+    max-height: 92vh;
+    overflow-y: auto;
+    animation: modalFadeIn 0.25s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #999;
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #c69c6d;
+}
+
+.modal-label {
+    color: #c69c6d;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.modal-box h3 {
+    font-size: 26px;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    color: #bbb;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    background: #111;
+    border: 1px solid #333;
+    color: #f5f1e8;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #c69c6d;
+}
+
+/* CUSTOM SCROLL DATE PICKER */
+.date-picker-wrapper {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    background: #111;
+    border: 1px solid #333;
+    height: 120px;
+    overflow: hidden;
+    user-select: none;
+}
+
+.date-picker-wrapper::before,
+.date-picker-wrapper::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 40px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.date-picker-wrapper::before {
+    top: 0;
+    background: linear-gradient(to bottom, #111 10%, rgba(17, 17, 17, 0));
+}
+
+.date-picker-wrapper::after {
+    bottom: 0;
+    background: linear-gradient(to top, #111 10%, rgba(17, 17, 17, 0));
+}
+
+.date-picker-highlight {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    height: 40px;
+    border-top: 1px solid rgba(198, 156, 109, 0.5);
+    border-bottom: 1px solid rgba(198, 156, 109, 0.5);
+    background: rgba(198, 156, 109, 0.06);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.wheel-column {
+    height: 100%;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 40px 0;
+    position: relative;
+    z-index: 3;
+}
+
+.wheel-column::-webkit-scrollbar {
+    display: none;
+}
+
+.wheel-item {
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+    color: #666;
+    scroll-snap-align: center;
+    cursor: pointer;
+    transition: color 0.15s, font-weight 0.15s;
+}
+
+.wheel-item.selected {
+    color: #f5f1e8;
+    font-weight: 700;
+}
+
+.date-preview {
+    font-size: 12px;
+    color: #c69c6d;
+    margin-top: 6px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+}
+
+.modal-submit {
+    width: 100%;
+    background: #c69c6d;
+    color: #111;
+    border: none;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 8px;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.modal-submit:hover {
+    background: #e0bd95;
+}
+
+.modal-success {
+    display: none;
+    text-align: center;
+    padding: 15px 0;
+}
+
+.modal-success .check-icon {
+    color: #c69c6d;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.modal-success p {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+    word-break: keep-all;
+}
+
+/* MOBILE & TABLET */
+@media (max-width: 768px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: #161616;
+        border-bottom: 1px solid #333;
+        padding: 25px 5%;
+        gap: 20px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .header-actions .reserve {
+        display: none;
+    }
+
+    .mobile-reserve {
+        display: inline-block;
+        color: #c69c6d;
+        font-weight: bold;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero {
+        padding: 70px 6%;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: auto;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 260px;
+    }
+
+    .menu-section {
+        padding: 70px 6%;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section {
+        padding: 80px 7%;
+    }
+
+    .about-content h2 {
+        font-size: 32px;
+    }
+
+    .contact-section {
+        padding: 80px 7%;
+    }
+
+    .contact-info {
+        gap: 40px;
+        flex-direction: column;
+    }
+
+    .cart-fab {
+        right: 16px;
+        bottom: 16px;
+        padding: 12px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CAFE MELLOW.</div>
+
+    <nav id="nav-menu">
+        <a href="#home">HOME</a>
+        <a href="#menu">MENU</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+        <a href="javascript:void(0)" class="mobile-reserve" onclick="openModal()" data-i18n="visit">VISIT US</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">EN</button>
+        <button class="reserve" onclick="openModal()" data-i18n="visit">VISIT US</button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">☰</button>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <p class="subtitle">A MOMENT OF RELAXATION</p>
+
+        <h1>
+            Slow Down.<br>
+            Enjoy Coffee.
+        </h1>
+
+        <p class="description" data-i18n="hero_desc">
+            바쁜 일상 속 잠깐의 여유.<br>
+            CAFE MELLOW에서 특별한 커피 한 잔을 경험하세요.
+        </p>
+
+        <a href="#menu" class="main-button" data-i18n="explore_btn">
+            EXPLORE MENU →
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img src="images/latte.jpg" alt="Cafe Mellow Coffee">
+    </div>
+</section>
+
+<section id="menu" class="menu-section">
+    <div class="section-heading">
+        <p class="subtitle">OUR SIGNATURE</p>
+        <h2>Our Menu</h2>
+        <p data-i18n="menu_sub">CAFE MELLOW만의 특별한 커피를 만나보세요.</p>
+    </div>
+
+    <div class="menu-container">
+        <div class="menu-card">
+            <div class="menu-image">
+                <img src="images/espresso.jpg" alt="Espresso">
+            </div>
+            <h3>ESPRESSO</h3>
+            <p data-i18n="espresso_desc">깊고 진한 풍미의 에스프레소</p>
+            <div class="menu-card-footer">
+                <span>4,000 KRW</span>
+                <button class="add-cart-btn" onclick="addToCart('espresso')" data-i18n="add_cart">+ 담기</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div class="menu-image">
+                <img src="images/americano.jpg" alt="Americano">
+            </div>
+            <h3>AMERICANO</h3>
+            <p data-i18n="americano_desc">깔끔하고 부드러운 아메리카노</p>
+            <div class="menu-card-footer">
+                <span>4,500 KRW</span>
+                <button class="add-cart-btn" onclick="addToCart('americano')" data-i18n="add_cart">+ 담기</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div class="menu-image">
+                <img src="images/latte.jpg" alt="Cafe Latte">
+            </div>
+            <h3>CAFE LATTE</h3>
+            <p data-i18n="latte_desc">고소한 우유와 깊은 커피의 조화</p>
+            <div class="menu-card-footer">
+                <span>5,000 KRW</span>
+                <button class="add-cart-btn" onclick="addToCart('latte')" data-i18n="add_cart">+ 담기</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <div class="about-content">
+        <p class="about-label">OUR STORY</p>
+        <h2>MORE THAN<br>JUST COFFEE.</h2>
+        <p data-i18n="about_desc">
+            CAFE MELLOW는 바쁜 일상 속에서
+            잠시 쉬어갈 수 있는 공간을 만듭니다.
+            좋은 커피와 따뜻한 분위기로
+            여러분의 하루에 여유를 더합니다.
+        </p>
+    </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <p class="contact-label">COME VISIT US</p>
+    <h2>YOUR NEXT<br>COFFEE MOMENT.</h2>
+
+    <div class="contact-info">
+        <div>
+            <h3>LOCATION</h3>
+            <p data-i18n="location_addr">서울 ○○구 ○○로 123</p>
+        </div>
+
+        <div>
+            <h3>OPENING HOURS</h3>
+            <p>EVERYDAY<br>10:00 AM - 9:00 PM</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    CAFE MELLOW. &nbsp; GOOD COFFEE, SLOW MOMENTS.
+</footer>
+
+<!-- 플로팅 장바구니 버튼 -->
+<button class="cart-fab" onclick="openCart()" aria-label="Cart">
+    <span data-i18n="cart_btn">장바구니</span>
+    <span class="cart-badge" id="cartCount">0</span>
+</button>
+
+<!-- 장바구니 드로어 -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="cart-header">
+        <h3 data-i18n="cart_title">주문 장바구니</h3>
+        <button class="cart-close" onclick="closeCart()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="cart-body" id="cartBody"></div>
+
+    <div class="cart-footer">
+        <div class="cart-total-row">
+            <span data-i18n="cart_total">총 금액</span>
+            <span class="cart-total-price" id="cartTotal">0 KRW</span>
+        </div>
+        <div class="cart-actions">
+            <button class="cart-clear-btn" onclick="clearCart()" data-i18n="cart_clear">비우기</button>
+            <button class="cart-order-btn" id="cartOrderBtn" onclick="submitOrder()" data-i18n="cart_order">주문하기</button>
+        </div>
+    </div>
+</aside>
+
+<!-- 예약하기 팝업(모달) -->
+<div class="modal-overlay" id="reserveModal" onclick="handleOverlayClick(event)">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+
+        <div id="reserveFormView">
+            <p class="modal-label">RESERVATION</p>
+            <h3 data-i18n="modal_title">방문 예약하기</h3>
+
+            <form id="reserveForm" onsubmit="submitReservation(event)">
+                <div class="form-group">
+                    <label data-i18n="label_date">날짜 (스크롤해서 선택)</label>
+                    <div class="date-picker-wrapper">
+                        <div class="date-picker-highlight"></div>
+                        <div class="wheel-column" id="yearWheel"></div>
+                        <div class="wheel-column" id="monthWheel"></div>
+                        <div class="wheel-column" id="dayWheel"></div>
+                    </div>
+                    <div class="date-preview" id="datePreview"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resTime" data-i18n="label_time">시간</label>
+                        <select id="resTime" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="resGuests" data-i18n="label_guests">인원</label>
+                        <select id="resGuests" required>
+                            <option value="1">1</option>
+                            <option value="2" selected>2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5+">5+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="resName" data-i18n="label_name">예약자 이름</label>
+                    <input type="text" id="resName" required placeholder="홍길동">
+                </div>
+
+                <div class="form-group">
+                    <label for="resPhone" data-i18n="label_phone">연락처</label>
+                    <input type="tel" id="resPhone" required placeholder="010-1234-5678">
+                </div>
+
+                <button type="submit" class="modal-submit" data-i18n="btn_submit">예약 완료하기</button>
+            </form>
+        </div>
+
+        <div class="modal-success" id="reserveSuccessView">
+            <div class="check-icon">✓</div>
+            <h3 data-i18n="success_title">예약이 접수되었습니다</h3>
+            <p id="successSummary"></p>
+            <button class="modal-submit" onclick="closeModal()" data-i18n="btn_close">확인</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const translations = {
+    ko: {
+        visit: "VISIT US",
+        hero_desc: "바쁜 일상 속 잠깐의 여유.<br>CAFE MELLOW에서 특별한 커피 한 잔을 경험하세요.",
+        explore_btn: "EXPLORE MENU →",
+        menu_sub: "CAFE MELLOW만의 특별한 커피를 만나보세요.",
+        espresso_desc: "깊고 진한 풍미의 에스프레소",
+        americano_desc: "깔끔하고 부드러운 아메리카노",
+        latte_desc: "고소한 우유와 깊은 커피의 조화",
+        about_desc: "CAFE MELLOW는 바쁜 일상 속에서 잠시 쉬어갈 수 있는 공간을 만듭니다. 좋은 커피와 따뜻한 분위기로 여러분의 하루에 여유를 더합니다.",
+        location_addr: "서울 ○○구 ○○로 123",
+        add_cart: "+ 담기",
+        cart_btn: "장바구니",
+        cart_title: "주문 장바구니",
+        cart_total: "총 금액",
+        cart_clear: "비우기",
+        cart_order: "주문하기",
+        cart_empty: "장바구니가 비어 있습니다.<br>메뉴에서 커피를 담아보세요.",
+        cart_order_done: "주문이 접수되었습니다!<br>잠시 후 신선한 커피로 준비해 드릴게요.",
+        modal_title: "방문 예약하기",
+        label_date: "날짜 (스크롤해서 선택)",
+        label_time: "시간",
+        label_guests: "인원",
+        label_name: "예약자 이름",
+        label_phone: "연락처",
+        btn_submit: "예약 완료하기",
+        success_title: "예약이 접수되었습니다",
+        btn_close: "확인",
+        name_placeholder: "홍길동",
+        year_unit: "년",
+        month_unit: "월",
+        day_unit: "일"
+    },
+    en: {
+        visit: "VISIT US",
+        hero_desc: "A quiet pause in your busy day.<br>Experience a special cup of coffee at CAFE MELLOW.",
+        explore_btn: "EXPLORE MENU →",
+        menu_sub: "Discover the signature coffees of CAFE MELLOW.",
+        espresso_desc: "Rich and bold signature espresso",
+        americano_desc: "Clean, smooth, and balanced americano",
+        latte_desc: "Velvety steamed milk blended with deep espresso",
+        about_desc: "CAFE MELLOW creates a calm space to unwind from your busy routine. With quality coffee and a warm atmosphere, we add ease to your day.",
+        location_addr: "123 ○○-ro, ○○-gu, Seoul",
+        add_cart: "+ ADD",
+        cart_btn: "CART",
+        cart_title: "Your Order",
+        cart_total: "Total",
+        cart_clear: "Clear",
+        cart_order: "Order Now",
+        cart_empty: "Your cart is empty.<br>Add your favorite coffee from the menu.",
+        cart_order_done: "Order received!<br>We'll prepare your fresh coffee shortly.",
+        modal_title: "Reserve a Table",
+        label_date: "Date (Scroll to select)",
+        label_time: "Time",
+        label_guests: "Guests",
+        label_name: "Name",
+        label_phone: "Phone",
+        btn_submit: "Confirm Reservation",
+        success_title: "Reservation Confirmed",
+        btn_close: "Done",
+        name_placeholder: "Alex Kim",
+        year_unit: "",
+        month_unit: "",
+        day_unit: ""
+    }
+};
+
+// 메뉴 데이터
+const menuCatalog = {
+    espresso: { name: "ESPRESSO", price: 4000 },
+    americano: { name: "AMERICANO", price: 4500 },
+    latte: { name: "CAFE LATTE", price: 5000 }
+};
+
+let cart = {};
+let orderCompleted = false;
+
+const urlParams = new URLSearchParams(window.location.search);
+let currentLang = urlParams.get('lang') === 'en' ? 'en' : 'ko';
+
+// 장바구니 함수
+function formatKRW(amount) {
+    return amount.toLocaleString('ko-KR') + ' KRW';
+}
+
+function addToCart(id) {
+    orderCompleted = false;
+    if (!cart[id]) {
+        cart[id] = 1;
+    } else {
+        cart[id] += 1;
+    }
+    renderCart();
+    openCart();
+}
+
+function updateQty(id, delta) {
+    if (!cart[id]) return;
+    cart[id] += delta;
+    if (cart[id] <= 0) {
+        delete cart[id];
+    }
+    renderCart();
+}
+
+function removeFromCart(id) {
+    delete cart[id];
+    renderCart();
+}
+
+function clearCart() {
+    cart = {};
+    orderCompleted = false;
+    renderCart();
+}
+
+function submitOrder() {
+    if (Object.keys(cart).length === 0) return;
+    cart = {};
+    orderCompleted = true;
+    renderCart();
+}
+
+function renderCart() {
+    const body = document.getElementById('cartBody');
+    const countEl = document.getElementById('cartCount');
+    const totalEl = document.getElementById('cartTotal');
+    const orderBtn = document.getElementById('cartOrderBtn');
+    const t = translations[currentLang];
+
+    let totalQty = 0;
+    let totalPrice = 0;
+    const ids = Object.keys(cart);
+
+    ids.forEach(id => {
+        totalQty += cart[id];
+        totalPrice += menuCatalog[id].price * cart[id];
+    });
+
+    countEl.textContent = totalQty;
+    totalEl.textContent = formatKRW(totalPrice);
+    orderBtn.disabled = totalQty === 0;
+
+    if (orderCompleted) {
+        body.innerHTML = `
+            <div class="cart-order-done">
+                <div class="check-icon">✓</div>
+                <p>${t.cart_order_done}</p>
+            </div>
+        `;
+        return;
+    }
+
+    if (ids.length === 0) {
+        body.innerHTML = `<div class="cart-empty">${t.cart_empty}</div>`;
+        return;
+    }
+
+    body.innerHTML = ids.map(id => {
+        const item = menuCatalog[id];
+        const qty = cart[id];
+        return `
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <h4>${item.name}</h4>
+                    <p>${formatKRW(item.price * qty)}</p>
+                </div>
+                <div class="cart-item-controls">
+                    <button class="qty-btn" onclick="updateQty('${id}', -1)" aria-label="Decrease">−</button>
+                    <span class="cart-item-qty">${qty}</span>
+                    <button class="qty-btn" onclick="updateQty('${id}', 1)" aria-label="Increase">+</button>
+                    <button class="remove-btn" onclick="removeFromCart('${id}')" aria-label="Remove">&times;</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function openCart() {
+    document.getElementById('cartOverlay').classList.add('active');
+    document.getElementById('cartDrawer').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('active');
+    document.getElementById('cartDrawer').classList.remove('active');
+    document.body.style.overflow = '';
+    if (orderCompleted) {
+        orderCompleted = false;
+        renderCart();
+    }
+}
+
+// 30분 간격 시간 옵션 생성 (10:00 ~ 20:30)
+function buildTimeOptions() {
+    const timeSelect = document.getElementById('resTime');
+    const prevValue = timeSelect.value || '10:00';
+    timeSelect.innerHTML = '';
+
+    for (let h = 10; h <= 20; h++) {
+        for (const m of [0, 30]) {
+            const val = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+            const period = h < 12 ? 'AM' : 'PM';
+            const displayH = h > 12 ? h - 12 : h;
+            const displayM = String(m).padStart(2, '0');
+
+            const opt = document.createElement('option');
+            opt.value = val;
+            opt.textContent = `${String(displayH).padStart(2, '0')}:${displayM} ${period}`;
+            timeSelect.appendChild(opt);
+        }
+    }
+    timeSelect.value = prevValue;
+}
+
+// 커스텀 스크롤 날짜 피커
+const ITEM_HEIGHT = 40;
+const today = new Date();
+const currentYear = today.getFullYear();
+
+let selectedYear = currentYear;
+let selectedMonth = today.getMonth() + 1;
+let selectedDay = today.getDate();
+
+const yearWheel = document.getElementById('yearWheel');
+const monthWheel = document.getElementById('monthWheel');
+const dayWheel = document.getElementById('dayWheel');
+const datePreview = document.getElementById('datePreview');
+
+function getDaysInMonth(year, month) {
+    return new Date(year, month, 0).getDate();
+}
+
+function formatDateValue() {
+    return `${selectedYear}-${String(selectedMonth).padStart(2, '0')}-${String(selectedDay).padStart(2, '0')}`;
+}
+
+function updateDatePreview() {
+    if (currentLang === 'ko') {
+        datePreview.textContent = `${selectedYear}년 ${selectedMonth}월 ${selectedDay}일`;
+    } else {
+        datePreview.textContent = formatDateValue();
+    }
+}
+
+function populateWheel(wheelEl, values, unit, selectedVal, onSelect) {
+    wheelEl.innerHTML = '';
+    values.forEach(val => {
+        const div = document.createElement('div');
+        div.className = 'wheel-item' + (val === selectedVal ? ' selected' : '');
+        div.dataset.value = val;
+        div.textContent = unit ? `${val}${unit}` : String(val).padStart(2, '0');
+        div.addEventListener('click', () => {
+            const idx = values.indexOf(val);
+            wheelEl.scrollTo({ top: idx * ITEM_HEIGHT, behavior: 'smooth' });
+        });
+        wheelEl.appendChild(div);
+    });
+
+    const targetIdx = Math.max(0, values.indexOf(selectedVal));
+    wheelEl.scrollTop = targetIdx * ITEM_HEIGHT;
+
+    let scrollTimer;
+    wheelEl.onscroll = () => {
+        const idx = Math.min(values.length - 1, Math.max(0, Math.round(wheelEl.scrollTop / ITEM_HEIGHT)));
+        wheelEl.querySelectorAll('.wheel-item').forEach((el, i) => {
+            el.classList.toggle('selected', i === idx);
+        });
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+            onSelect(values[idx]);
+        }, 60);
+    };
+}
+
+function renderDateWheels() {
+    const t = translations[currentLang];
+    const years = Array.from({ length: 4 }, (_, i) => currentYear + i);
+    const months = Array.from({ length: 12 }, (_, i) => i + 1);
+    const maxDays = getDaysInMonth(selectedYear, selectedMonth);
+    if (selectedDay > maxDays) selectedDay = maxDays;
+    const days = Array.from({ length: maxDays }, (_, i) => i + 1);
+
+    populateWheel(yearWheel, years, t.year_unit, selectedYear, (val) => {
+        if (selectedYear !== val) {
+            selectedYear = val;
+            refreshDays();
+            updateDatePreview();
+        }
+    });
+
+    populateWheel(monthWheel, months, t.month_unit, selectedMonth, (val) => {
+        if (selectedMonth !== val) {
+            selectedMonth = val;
+            refreshDays();
+            updateDatePreview();
+        }
+    });
+
+    populateWheel(dayWheel, days, t.day_unit, selectedDay, (val) => {
+        selectedDay = val;
+        updateDatePreview();
+    });
+
+    updateDatePreview();
+}
+
+function refreshDays() {
+    const t = translations[currentLang];
+    const maxDays = getDaysInMonth(selectedYear, selectedMonth);
+    if (selectedDay > maxDays) selectedDay = maxDays;
+    const days = Array.from({ length: maxDays }, (_, i) => i + 1);
+    populateWheel(dayWheel, days, t.day_unit, selectedDay, (val) => {
+        selectedDay = val;
+        updateDatePreview();
+    });
+}
+
+function applyLanguage(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+            el.innerHTML = translations[lang][key];
+        }
+    });
+    document.getElementById('resName').placeholder = translations[lang].name_placeholder;
+    document.documentElement.lang = lang;
+    document.getElementById('lang-toggle').textContent = lang === 'ko' ? 'EN' : 'KR';
+    renderDateWheels();
+    renderCart();
+}
+
+function toggleLanguage() {
+    currentLang = currentLang === 'ko' ? 'en' : 'ko';
+    applyLanguage(currentLang);
+    const newUrl = new URL(window.location);
+    newUrl.searchParams.set('lang', currentLang);
+    window.history.replaceState({}, '', newUrl);
+}
+
+buildTimeOptions();
+applyLanguage(currentLang);
+
+// 모바일 햄버거 메뉴 토글
+const menuToggle = document.getElementById('menu-toggle');
+const navMenu = document.getElementById('nav-menu');
+
+menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+});
+
+navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+    });
+});
+
+// 예약 모달 열기/닫기
+const modal = document.getElementById('reserveModal');
+const formView = document.getElementById('reserveFormView');
+const successView = document.getElementById('reserveSuccessView');
+
+function openModal() {
+    formView.style.display = 'block';
+    successView.style.display = 'none';
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    setTimeout(renderDateWheels, 10);
+}
+
+function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+    if (e.target === modal) {
+        closeModal();
+    }
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeModal();
+        closeCart();
+    }
+});
+
+function submitReservation(e) {
+    e.preventDefault();
+    const name = document.getElementById('resName').value;
+    const date = formatDateValue();
+    const time = document.getElementById('resTime').value;
+    const guests = document.getElementById('resGuests').value;
+
+    const summaryEl = document.getElementById('successSummary');
+    if (currentLang === 'ko') {
+        summaryEl.innerHTML = `<strong>${name}</strong>님, 아래 일정으로 예약이 완료되었습니다.<br>${date} / ${time} / ${guests}명`;
+    } else {
+        summaryEl.innerHTML = `Thank you, <strong>${name}</strong>!<br>Your table is reserved for ${guests} guest(s) on ${date} at ${time}.`;
+    }
+
+    formView.style.display = 'none';
+    successView.style.display = 'block';
+    document.getElementById('reserveForm').reset();
+    selectedYear = today.getFullYear();
+    selectedMonth = today.getMonth() + 1;
+    selectedDay = today.getDate();
+}
+</script>
+
+</body>
+</html>
