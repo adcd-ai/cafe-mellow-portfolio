@@ -315,7 +315,7 @@ h1 {
 
 /* CONTACT */
 .contact-section {
-    padding: 110px 10%;
+    padding: 110px 8%;
     background: #111;
     text-align: center;
 }
@@ -338,6 +338,7 @@ h1 {
     justify-content: center;
     gap: 100px;
     flex-wrap: wrap;
+    margin-bottom: 45px;
 }
 
 .contact-info h3 {
@@ -351,6 +352,35 @@ h1 {
     color: #aaa;
     line-height: 1.8;
     font-size: 14px;
+}
+
+/* DARK MODE MAP */
+.map-container {
+    max-width: 900px;
+    margin: 0 auto;
+    border: 1px solid #333;
+    overflow: hidden;
+    background: #1a1a1a;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 360px;
+    border: 0;
+    display: block;
+    filter: grayscale(100%) invert(92%) contrast(85%);
+    transition: filter 0.3s ease;
+}
+
+.map-container iframe:hover {
+    filter: grayscale(60%) invert(90%) contrast(95%);
+}
+
+.map-notice {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #777;
+    letter-spacing: 0.3px;
 }
 
 /* FOOTER */
@@ -914,12 +944,16 @@ footer {
     }
 
     .contact-section {
-        padding: 80px 7%;
+        padding: 80px 6%;
     }
 
     .contact-info {
         gap: 40px;
         flex-direction: column;
+    }
+
+    .map-container iframe {
+        height: 280px;
     }
 
     .cart-fab {
@@ -1043,7 +1077,7 @@ footer {
     <div class="contact-info">
         <div>
             <h3>LOCATION</h3>
-            <p data-i18n="location_addr">서울 ○○구 ○○로 123</p>
+            <p data-i18n="location_addr">서울 성동구 성수동 (성수역 인근)</p>
         </div>
 
         <div>
@@ -1051,6 +1085,16 @@ footer {
             <p>EVERYDAY<br>10:00 AM - 9:00 PM</p>
         </div>
     </div>
+
+    <div class="map-container">
+        <iframe
+            src="https://maps.google.com/maps?q=성수역&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="CAFE MELLOW Location Map">
+        </iframe>
+    </div>
+    <p class="map-notice" data-i18n="map_notice">※ 포트폴리오 데모용 예시 위치입니다.</p>
 </section>
 
 </main>
@@ -1159,7 +1203,8 @@ const translations = {
         americano_desc: "깔끔하고 부드러운 아메리카노",
         latte_desc: "고소한 우유와 깊은 커피의 조화",
         about_desc: "CAFE MELLOW는 바쁜 일상 속에서 잠시 쉬어갈 수 있는 공간을 만듭니다. 좋은 커피와 따뜻한 분위기로 여러분의 하루에 여유를 더합니다.",
-        location_addr: "서울 ○○구 ○○로 123",
+        location_addr: "서울 성동구 성수동 (성수역 인근)",
+        map_notice: "※ 포트폴리오 데모용 예시 위치입니다.",
         add_cart: "+ 담기",
         cart_btn: "장바구니",
         cart_title: "주문 장바구니",
@@ -1191,7 +1236,8 @@ const translations = {
         americano_desc: "Clean, smooth, and balanced americano",
         latte_desc: "Velvety steamed milk blended with deep espresso",
         about_desc: "CAFE MELLOW creates a calm space to unwind from your busy routine. With quality coffee and a warm atmosphere, we add ease to your day.",
-        location_addr: "123 ○○-ro, ○○-gu, Seoul",
+        location_addr: "Seongsu-dong, Seongdong-gu, Seoul (Near Seongsu Stn.)",
+        map_notice: "※ Demo location for portfolio preview.",
         add_cart: "+ ADD",
         cart_btn: "CART",
         cart_title: "Your Order",
