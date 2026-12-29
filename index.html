@@ -6,6 +6,10 @@
 <link rel="icon" href="data:,">
 <title>CAFE MELLOW | Modern Coffee</title>
 
+<!-- Leaflet 지도 라이브러리 (무료, API 키 불필요) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <style>
 * {
     margin: 0;
@@ -354,7 +358,7 @@ h1 {
     font-size: 14px;
 }
 
-/* DARK MODE MAP */
+/* LEAFLET DARK MAP */
 .map-container {
     position: relative;
     max-width: 900px;
@@ -364,29 +368,24 @@ h1 {
     background: #1a1a1a;
 }
 
-.map-container iframe {
+#cafeMap {
     width: 100%;
     height: 360px;
-    border: 0;
-    display: block;
-    filter: grayscale(100%) invert(92%) contrast(85%);
-    transition: filter 0.3s ease;
+    background: #1a1a1a;
+    z-index: 1;
 }
 
-.map-container iframe:hover {
-    filter: grayscale(60%) invert(90%) contrast(95%);
+.cafe-marker-icon {
+    background: transparent;
+    border: none;
 }
 
 .custom-map-pin {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -100%);
-    pointer-events: none;
     display: flex;
     flex-direction: column;
     align-items: center;
-    z-index: 5;
+    transform: translate(-50%, -100%);
+    pointer-events: auto;
 }
 
 .pin-label {
@@ -399,7 +398,7 @@ h1 {
     letter-spacing: 1.5px;
     margin-bottom: 6px;
     white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
 }
 
 .pin-dot {
@@ -408,13 +407,47 @@ h1 {
     background: #c69c6d;
     border: 2px solid #111;
     border-radius: 50%;
-    box-shadow: 0 0 0 6px rgba(198, 156, 109, 0.25);
+    box-shadow: 0 0 0 6px rgba(198, 156, 109, 0.28);
+}
+
+.leaflet-popup-content-wrapper {
+    background: #1b1b1b;
+    color: #f5f1e8;
+    border: 1px solid #c69c6d;
+    border-radius: 2px;
+}
+
+.leaflet-popup-tip {
+    background: #1b1b1b;
+    border: 1px solid #c69c6d;
+}
+
+.leaflet-control-zoom a {
+    background: #1b1b1b !important;
+    color: #f5f1e8 !important;
+    border-color: #333 !important;
+}
+
+.leaflet-control-zoom a:hover {
+    background: #2c2c2c !important;
+    color: #c69c6d !important;
+}
+
+.leaflet-control-attribution {
+    background: rgba(17, 17, 17, 0.7) !important;
+    color: #777 !important;
+    font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+    color: #999 !important;
 }
 
 .map-notice {
-    margin-top: 12px;
-    font-size: 12px;
-    color: #777;
+    margin-top: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #b8b8b8;
     letter-spacing: 0.3px;
 }
 
@@ -987,7 +1020,7 @@ footer {
         flex-direction: column;
     }
 
-    .map-container iframe {
+    #cafeMap {
         height: 280px;
     }
 
@@ -1122,18 +1155,9 @@ footer {
     </div>
 
     <div class="map-container">
-        <div class="custom-map-pin">
-            <div class="pin-label">CAFE MELLOW</div>
-            <div class="pin-dot"></div>
-        </div>
-        <iframe
-            src="https://maps.google.com/maps?q=성수역&t=&z=16&ie=UTF8&iwloc=&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="CAFE MELLOW Location Map">
-        </iframe>
+        <div id="cafeMap" aria-label="CAFE MELLOW Location Map"></div>
     </div>
-    <p class="map-notice" data-i18n="map_notice">※ 포트폴리오 데모용 예시 위치입니다.</p>
+    <p class="map-notice" data-i18n="map_notice">※ 포트폴리오 데모용 가상 위치입니다.</p>
 </section>
 
 </main>
@@ -1243,7 +1267,8 @@ const translations = {
         latte_desc: "고소한 우유와 깊은 커피의 조화",
         about_desc: "CAFE MELLOW는 바쁜 일상 속에서 잠시 쉬어갈 수 있는 공간을 만듭니다. 좋은 커피와 따뜻한 분위기로 여러분의 하루에 여유를 더합니다.",
         location_addr: "서울 성동구 성수동 (성수역 인근)",
-        map_notice: "※ 포트폴리오 데모용 예시 위치입니다.",
+        map_notice: "※ 포트폴리오 데모용 가상 위치입니다.",
+        popup_text: "<strong>CAFE MELLOW</strong><br>서울 성동구 성수동 (가상 위치)",
         add_cart: "+ 담기",
         cart_btn: "장바구니",
         cart_title: "주문 장바구니",
@@ -1276,7 +1301,8 @@ const translations = {
         latte_desc: "Velvety steamed milk blended with deep espresso",
         about_desc: "CAFE MELLOW creates a calm space to unwind from your busy routine. With quality coffee and a warm atmosphere, we add ease to your day.",
         location_addr: "Seongsu-dong, Seongdong-gu, Seoul (Near Seongsu Stn.)",
-        map_notice: "※ Demo location for portfolio preview.",
+        map_notice: "※ Virtual demo location for portfolio preview.",
+        popup_text: "<strong>CAFE MELLOW</strong><br>Seongsu-dong, Seoul (Demo Location)",
         add_cart: "+ ADD",
         cart_btn: "CART",
         cart_title: "Your Order",
@@ -1313,6 +1339,39 @@ let orderCompleted = false;
 
 const urlParams = new URLSearchParams(window.location.search);
 let currentLang = urlParams.get('lang') === 'en' ? 'en' : 'ko';
+
+// Leaflet 다크모드 지도 초기화 (핀이 실제 좌표에 고정되어 움직임)
+let cafeMarker = null;
+if (typeof L !== 'undefined') {
+    const cafeCoords = [37.5446, 127.0560]; // 성수역 인근 좌표
+    const map = L.map('cafeMap', {
+        center: cafeCoords,
+        zoom: 16,
+        scrollWheelZoom: false
+    });
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19
+    }).addTo(map);
+
+    const customIcon = L.divIcon({
+        className: 'cafe-marker-icon',
+        html: `
+            <div class="custom-map-pin">
+                <div class="pin-label">CAFE MELLOW</div>
+                <div class="pin-dot"></div>
+            </div>
+        `,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0]
+    });
+
+    cafeMarker = L.marker(cafeCoords, { icon: customIcon })
+        .addTo(map)
+        .bindPopup(translations[currentLang].popup_text);
+}
 
 // 장바구니 함수
 function formatKRW(amount) {
@@ -1563,6 +1622,9 @@ function applyLanguage(lang) {
     document.getElementById('resName').placeholder = translations[lang].name_placeholder;
     document.documentElement.lang = lang;
     document.getElementById('lang-toggle').textContent = lang === 'ko' ? 'EN' : 'KR';
+    if (cafeMarker) {
+        cafeMarker.setPopupContent(translations[lang].popup_text);
+    }
     renderDateWheels();
     renderCart();
 }
