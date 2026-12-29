@@ -1,6 +1,6 @@
 # CAFE MELLOW
 
-다크 톤과 골드 포인트(`#c69c6d`)를 활용한 모던 카페 원페이지 포트폴리오 웹사이트입니다.
+다크 톤과 골드 포인트(`#c69c6d`)를 활용한 모던 카페 원페이지 가상 포트폴리오 웹사이트입니다.
 
 ## Live Demo
 - 한국어 기본: https://adcd-ai.github.io/cafe-mellow-portfolio/
